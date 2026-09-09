@@ -178,56 +178,422 @@
             </div>
         </section>
 
-        <!-- Collections Section -->
-        <section class="collections" id="collections">
+        <!-- 3D Luxury Collections Showcase Section -->
+        <section class="collections luxury-showcase-section" id="collections">
             <div class="container">
                 <div class="section-header">
+                    <span class="section-tag">HAUTE HORLOGERIE 2024</span>
                     <h2 class="section-title">Featured Collections</h2>
-                    <p class="section-subtitle">Discover our curated selection of premium timepieces</p>
+                    <p class="section-subtitle">Experience timeless mechanical mastery, hand-crafted precision, and legendary complications</p>
+                    
+                    <!-- Interactive Category Filters (Hidden) -->
+                    <!--
+                    <div class="showcase-filter-pills" role="tablist" aria-label="Collection Categories" style="display: none;">
+                        <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All Masterpieces</button>
+                        <button class="filter-pill" data-filter="grand-complication" role="tab" aria-selected="false">Grand Complications</button>
+                        <button class="filter-pill" data-filter="celestial-haute" role="tab" aria-selected="false">Tourbillon & Haute</button>
+                        <button class="filter-pill" data-filter="chronograph-heritage" role="tab" aria-selected="false">Chronographs & Heritage</button>
+                    </div>
+                    -->
                 </div>
-                <div class="collections-grid">
-                    <div class="collection-card reveal" data-glow="gold">
-                        <div class="luxury-badge">SWISS MADE</div>
-                        <div class="collection-image">
-                            <img src="Image/perpetual_calender.png" alt="Classic Series Watch">
-                        </div>
-                        <div class="collection-content">
-                            <h3>Classic Series</h3>
-                            <p>Timeless elegance for the modern gentleman</p>
-                            <div class="collection-interactive">
-                                <p class="collection-price">$1,899</p>
-                            </div>
+
+                <!-- 3D Coverflow Carousel Stage -->
+                <div class="luxury-carousel-wrapper" id="luxuryCarousel" aria-roledescription="carousel" aria-label="Featured Watches 3D Carousel">
+                    <!-- Left Navigation Arrow (Hidden) -->
+                    <!--
+                    <button class="carousel-nav-btn prev-btn" id="carouselPrev" aria-label="Previous Timepiece" style="display: none;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    -->
+
+                    <!-- 3D Stage & Track -->
+                    <div class="carousel-stage-container">
+                        <div class="carousel-3d-stage" id="carouselStage">
+                            
+                            <!-- Slide 1 -->
+                            <article class="carousel-slide" data-index="0" data-category="grand-complication" data-glow="gold">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo gold"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">SWISS HAUTE</span>
+                                        <span class="edition-tag">CAL. 324 QP</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Perpetual Sovereign', '$4,850', 'Image/perpetual_calender.png')">
+                                        <img src="Image/perpetual_calender.png" alt="Perpetual Sovereign Luxury Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Grand Complication</span>
+                                        <h3 class="slide-title">Perpetual Sovereign</h3>
+                                        <p class="slide-description">Perpetual calendar with moonphase display and hand-guilloché 18K rose gold bezel.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">41mm Rose Gold</span>
+                                            <span class="spec-chip">Moon Phase</span>
+                                            <span class="spec-chip">Perpetual</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$4,850</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Perpetual Sovereign', '$4,850', 'Image/perpetual_calender.png')" aria-label="Quick view Perpetual Sovereign">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Perpetual Sovereign', '$4,850')" aria-label="Add Perpetual Sovereign to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 2 -->
+                            <article class="carousel-slide" data-index="1" data-category="celestial-haute" data-glow="blue">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo blue"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">LIMITED EDITION</span>
+                                        <span class="edition-tag">1 OF 50</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Astral Chronometer', '$5,200', 'Image/perpetual_calender2.png')">
+                                        <img src="Image/perpetual_calender2.png" alt="Astral Chronometer Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Celestial Series</span>
+                                        <h3 class="slide-title">Astral Chronometer</h3>
+                                        <p class="slide-description">Celestial star chart dial with a 60-second flying tourbillon carriage in aerospace titanium.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">42mm Titanium</span>
+                                            <span class="spec-chip">Flying Tourbillon</span>
+                                            <span class="spec-chip">Star Map</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$5,200</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Astral Chronometer', '$5,200', 'Image/perpetual_calender2.png')" aria-label="Quick view Astral Chronometer">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Astral Chronometer', '$5,200')" aria-label="Add Astral Chronometer to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 3 -->
+                            <article class="carousel-slide" data-index="2" data-category="chronograph-heritage" data-glow="rose">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo rose"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">HERITAGE LINE</span>
+                                        <span class="edition-tag">70H RESERVE</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Heritage Chrono Pro', '$3,450', 'Image/Perpetual_calender_3.png')">
+                                        <img src="Image/Perpetual_calender_3.png" alt="Heritage Chrono Pro Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Heritage Line</span>
+                                        <h3 class="slide-title">Heritage Chrono Pro</h3>
+                                        <p class="slide-description">Column-wheel flyback chronograph celebrating golden era vintage automotive racing.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">40mm Steel</span>
+                                            <span class="spec-chip">Flyback Chrono</span>
+                                            <span class="spec-chip">Sapphire Back</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$3,450</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Heritage Chrono Pro', '$3,450', 'Image/Perpetual_calender_3.png')" aria-label="Quick view Heritage Chrono Pro">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Heritage Chrono Pro', '$3,450')" aria-label="Add Heritage Chrono Pro to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 4 -->
+                            <article class="carousel-slide" data-index="3" data-category="chronograph-heritage" data-glow="blue">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo blue"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">300M DIVER</span>
+                                        <span class="edition-tag">HE VALVE</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Nautical DeepSea', '$2,950', 'Image/Perpetual_calender_4.png')">
+                                        <img src="Image/Perpetual_calender_4.png" alt="Nautical DeepSea Diver Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Mariner Diver</span>
+                                        <h3 class="slide-title">Nautical DeepSea</h3>
+                                        <p class="slide-description">Professional oceanic instrument featuring high-tech ceramic bezel and SuperLumiNova BGW9.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">43mm Ceramic</span>
+                                            <span class="spec-chip">300M Diver</span>
+                                            <span class="spec-chip">Helium Valve</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$2,950</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Nautical DeepSea', '$2,950', 'Image/Perpetual_calender_4.png')" aria-label="Quick view Nautical DeepSea">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Nautical DeepSea', '$2,950')" aria-label="Add Nautical DeepSea to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 5 -->
+                            <article class="carousel-slide" data-index="4" data-category="celestial-haute" data-glow="gold">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo gold"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">ATELIER PIECE</span>
+                                        <span class="edition-tag">SKELETON</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Royal Tourbillon Gold', '$8,900', 'Image/pertpetual_calender_5.png')">
+                                        <img src="Image/pertpetual_calender_5.png" alt="Royal Tourbillon Gold Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Masterpiece Haute</span>
+                                        <h3 class="slide-title">Royal Tourbillon Gold</h3>
+                                        <p class="slide-description">Hand-beveled skeletonized movement showcasing hypnotic mechanical gear oscillations.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">41mm Platinum</span>
+                                            <span class="spec-chip">Openwork Tourbillon</span>
+                                            <span class="spec-chip">Hand Engraved</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$8,900</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Royal Tourbillon Gold', '$8,900', 'Image/pertpetual_calender_5.png')" aria-label="Quick view Royal Tourbillon Gold">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Royal Tourbillon Gold', '$8,900')" aria-label="Add Royal Tourbillon Gold to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 6 -->
+                            <article class="carousel-slide" data-index="5" data-category="grand-complication" data-glow="rose">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo rose"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">DLC OBSIDIAN</span>
+                                        <span class="edition-tag">SMOKED GLASS</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Midnight Eclipse', '$3,750', 'Image/perpetual_calender_6.png')">
+                                        <img src="Image/perpetual_calender_6.png" alt="Midnight Eclipse Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Obsidian Stealth</span>
+                                        <h3 class="slide-title">Midnight Eclipse</h3>
+                                        <p class="slide-description">Diamond-like carbon treated matte black body with smoked sapphire calendar sub-dials.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">42mm DLC Matte</span>
+                                            <span class="spec-chip">Smoked Dial</span>
+                                            <span class="spec-chip">Red Gold Pointers</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$3,750</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Midnight Eclipse', '$3,750', 'Image/perpetual_calender_6.png')" aria-label="Quick view Midnight Eclipse">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Midnight Eclipse', '$3,750')" aria-label="Add Midnight Eclipse to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 7 -->
+                            <article class="carousel-slide" data-index="6" data-category="grand-complication" data-glow="gold">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo gold"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">REGULATOR</span>
+                                        <span class="edition-tag">CÔTE DE GENÈVE</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Grand Regulator', '$4,100', 'Image/perpetual_Calender_8.png')">
+                                        <img src="Image/perpetual_Calender_8.png" alt="Grand Regulator Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Precision Craft</span>
+                                        <h3 class="slide-title">Grand Regulator</h3>
+                                        <p class="slide-description">Decoupled hour, minute and second dials reflecting historic observatory clock standard accuracy.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">40mm Platinum</span>
+                                            <span class="spec-chip">Triple Sub-Dial</span>
+                                            <span class="spec-chip">Blued Steel Hands</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$4,100</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Grand Regulator', '$4,100', 'Image/perpetual_Calender_8.png')" aria-label="Quick view Grand Regulator">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Grand Regulator', '$4,100')" aria-label="Add Grand Regulator to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Slide 8 -->
+                            <article class="carousel-slide" data-index="7" data-category="chronograph-heritage" data-glow="gold">
+                                <div class="luxury-slide-card">
+                                    <div class="crystal-sheen"></div>
+                                    <div class="watch-halo gold"></div>
+                                    <div class="slide-badge-row">
+                                        <span class="luxury-badge">RATTRAPANTE</span>
+                                        <span class="edition-tag">CARBON FIBRE</span>
+                                    </div>
+                                    <div class="slide-image-box" onclick="openQuickView('Monaco Split-Seconds', '$6,300', 'Image/Perpetual_Calendar_9-removebg-preview.png')">
+                                        <img src="Image/Perpetual_Calendar_9-removebg-preview.png" alt="Monaco Split-Seconds Watch" loading="lazy">
+                                    </div>
+                                    <div class="slide-content">
+                                        <span class="slide-category">Racing Chrono</span>
+                                        <h3 class="slide-title">Monaco Split-Seconds</h3>
+                                        <p class="slide-description">Split-seconds chronograph for timing concurrent intervals, cased in aerospace forged carbon.</p>
+                                        <div class="slide-specs-chips">
+                                            <span class="spec-chip">43mm Forged Carbon</span>
+                                            <span class="spec-chip">Split Seconds</span>
+                                            <span class="spec-chip">COSC Chronometer</span>
+                                        </div>
+                                        <div class="slide-footer">
+                                            <div class="slide-price">$6,300</div>
+                                            <div class="slide-actions">
+                                                <button class="slide-quickview-btn" onclick="openQuickView('Monaco Split-Seconds', '$6,300', 'Image/Perpetual_Calendar_9-removebg-preview.png')" aria-label="Quick view Monaco Split-Seconds">
+                                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                        <circle cx="12" cy="12" r="3"></circle>
+                                                    </svg>
+                                                </button>
+                                                <button class="slide-cart-btn" onclick="addToCart('Monaco Split-Seconds', '$6,300')" aria-label="Add Monaco Split-Seconds to cart">
+                                                    <span>Add to Cart</span>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                        <circle cx="9" cy="21" r="1"></circle>
+                                                        <circle cx="20" cy="21" r="1"></circle>
+                                                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
                         </div>
                     </div>
 
-                    <div class="collection-card reveal" data-glow="blue">
-                        <div class="luxury-badge">SWISS MADE</div>
-                        <div class="collection-image">
-                            <img src="Image/perpetual_calender2.png" alt="Sport Collection Watch">
-                        </div>
-                        <div class="collection-content">
-                            <h3>Sport Collection</h3>
-                            <p>Performance meets style in every design</p>
-                            <div class="collection-interactive">
-                                <p class="collection-price">$2,199</p>
-                            </div>
-                        </div>
+                    <!-- Right Navigation Arrow (Hidden) -->
+                    <!--
+                    <button class="carousel-nav-btn next-btn" id="carouselNext" aria-label="Next Timepiece" style="display: none;">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                    -->
+                </div>
+
+                <!-- Showcase Carousel Controls & Timeline (Hidden) -->
+                <!--
+                <div class="carousel-controls-bar" style="display: none;">
+                    <div class="carousel-counter">
+                        <span class="counter-num active-idx" id="activeSlideNum">01</span>
+                        <span class="counter-sep">/</span>
+                        <span class="counter-num total-idx">08</span>
                     </div>
 
-                    <div class="collection-card reveal" data-glow="rose">
-                        <div class="luxury-badge">SWISS MADE</div>
-                        <div class="collection-image">
-                            <img src="Image/Perpetual_calender_3.png" alt="Heritage Line Watch">
-                        </div>
-                        <div class="collection-content">
-                            <h3>Heritage Line</h3>
-                            <p>Celebrating decades of watchmaking excellence</p>
-                            <div class="collection-interactive">
-                                <p class="collection-price">$3,299</p>
-                            </div>
-                        </div>
+                    <div class="carousel-timeline" id="carouselTimeline" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="8">
+                        <div class="timeline-fill" id="carouselTimelineFill"></div>
+                    </div>
+
+                    <div class="carousel-dots-wrapper" id="carouselDots" role="tablist" aria-label="Carousel pagination">
                     </div>
                 </div>
+                -->
             </div>
         </section>
 
