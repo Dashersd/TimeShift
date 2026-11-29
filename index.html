@@ -3,76 +3,667 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading - Timeshift</title>
-    <link rel="stylesheet" href="loading.css">
+    <title>TIMESHIFT · Genève — Maison de Haute Horlogerie</title>
+    <meta name="description" content="TIMESHIFT Genève — Invitation-only Swiss Haute Horlogerie. Explore our live 3D Flying Tourbillon caliber, perpetual calendar archives, and VVIP Private Salon allocations.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/styles/main.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+                "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+            }
+        }
+    </script>
 </head>
 <body>
-    <!-- 3D Loading Screen -->
-    <div id="loadingScreen" class="loading-screen">
-        <div class="loading-content">
-            <!-- Expanding Glow Rings -->
-            <div class="glow-ring glow-ring-1"></div>
-            <div class="glow-ring glow-ring-2"></div>
-            <div class="glow-ring glow-ring-3"></div>
-            
-            <!-- 3D Watch Container -->
-            <div class="watch-3d-container">
-                <div class="watch-3d">
-                    <!-- Watch Face -->
-                    <div class="watch-face-3d">
-                        <!-- Hour Markers -->
-                        <div class="hour-marker" style="--i: 0"></div>
-                        <div class="hour-marker" style="--i: 1"></div>
-                        <div class="hour-marker" style="--i: 2"></div>
-                        <div class="hour-marker" style="--i: 3"></div>
-                        <div class="hour-marker" style="--i: 4"></div>
-                        <div class="hour-marker" style="--i: 5"></div>
-                        <div class="hour-marker" style="--i: 6"></div>
-                        <div class="hour-marker" style="--i: 7"></div>
-                        <div class="hour-marker" style="--i: 8"></div>
-                        <div class="hour-marker" style="--i: 9"></div>
-                        <div class="hour-marker" style="--i: 10"></div>
-                        <div class="hour-marker" style="--i: 11"></div>
-                        
-                        <!-- Watch Hands -->
-                        <div class="watch-hand hour-hand"></div>
-                        <div class="watch-hand minute-hand"></div>
-                        <div class="watch-hand second-hand"></div>
-                        
-                        <!-- Center Dot -->
-                        <div class="watch-center"></div>
-                    </div>
-                </div>
-                
-                <!-- Floating Particles -->
-                <div class="particle" style="--i: 0; --delay: 0s"></div>
-                <div class="particle" style="--i: 1; --delay: 0.2s"></div>
-                <div class="particle" style="--i: 2; --delay: 0.4s"></div>
-                <div class="particle" style="--i: 3; --delay: 0.6s"></div>
-                <div class="particle" style="--i: 4; --delay: 0.8s"></div>
-                <div class="particle" style="--i: 5; --delay: 1s"></div>
+    <!-- Subtle Architectural Gridlines & Ambient Cursor Aura -->
+    <div class="vault-grid-overlay" aria-hidden="true"></div>
+    <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+    <!-- Cinematic Vault Curtain Preloader -->
+    <div class="vault-preloader" id="vaultPreloader" role="status" aria-label="Entering Timeshift Genève Vault">
+        <div class="vault-curtain vault-curtain-top"></div>
+        <div class="vault-curtain vault-curtain-bottom"></div>
+        <div class="vault-loader-core">
+            <div class="vault-escapement-emblem">
+                <div class="escapement-ring escapement-ring--outer"></div>
+                <div class="escapement-ring escapement-ring--inner"></div>
+                <span class="escapement-monogram">TS</span>
             </div>
-            
-            <!-- Brand Text -->
-            <h1 class="loading-brand">TIMESHIFT</h1>
-            <p class="loading-tagline">Loading Excellence</p>
-            
-            <!-- Progress Bar -->
-            <div class="progress-container">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <div class="progress-percentage" id="progressPercentage">0%</div>
+            <div class="vault-loader-brand">TIMESHIFT</div>
+            <div class="vault-loader-sub">GENÈVE · EST. 1973 · PRIVATE VAULT</div>
+            <div class="vault-loader-track">
+                <div class="vault-loader-fill" id="loaderFill"></div>
+            </div>
+            <div class="vault-loader-meta">
+                <span id="loaderPercent">00%</span>
+                <button type="button" class="vault-skip-btn" id="skipLoaderBtn">Enter Immediately →</button>
             </div>
         </div>
     </div>
 
+    <!-- VVIP Architectural Floating Navbar -->
+    <header class="navbar" id="navbar">
+        <nav class="navbar-shell" aria-label="Primary Navigation">
+            <a href="#home" class="brand-lockup" aria-label="Timeshift Genève Home">
+                <span class="brand-crest">TS</span>
+                <span class="brand-text-group">
+                    <span class="brand-wordmark">TIMESHIFT</span>
+                    <span class="brand-origin">GENÈVE · 1973</span>
+                </span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#caliber">Caliber 3D</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#vault">Rare Vault</a></li>
+                <li><a href="#vvip">Sovereign Circle</a></li>
+                <li><a href="#salon">Private Salon</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#salon" class="nav-concierge-btn">Private Viewing</a>
+                <button type="button" class="vault-bag-btn" id="openVaultBagBtn" aria-label="Open Private Vault Bag">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M6 7h12l1 13H5L6 7z"/>
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                    </svg>
+                    <span>Vault</span>
+                    <span class="vault-bag-count" id="vaultBagCount">0</span>
+                </button>
+                <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ================================================================
+             HERO 3D SECTION — LIVE INTERACTIVE WEBGL TOURBILLON
+             ================================================================ -->
+        <section class="hero-3d" id="home">
+            <div class="hero-radial-aura" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-layout">
+                    <!-- Editorial VVIP Left Column -->
+                    <div class="hero-copy">
+                        <div class="hero-telemetry-pill">
+                            <span class="telemetry-dot"></span>
+                            <span>GENÈVE ATELIER · <span id="genevaLiveTime">20:00:00 CET</span></span>
+                        </div>
+
+                        <h1 class="hero-headline">
+                            Mechanical Poetry.<br>
+                            Crafted for <em>Eternity.</em>
+                        </h1>
+
+                        <p class="hero-lead">
+                            Enter the private horological vault of TIMESHIFT Genève. Interact directly with our hand-beveled Cal. TS-900 Flying Tourbillon in real-time 3D, and reserve rare numbered allocations crafted exclusively for discerning collectors.
+                        </p>
+
+                        <div class="hero-cta-row">
+                            <a href="#collections" class="btn-gold">
+                                <span>Explore 3D Vault</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                            <a href="#caliber" class="btn-outline-gold">
+                                <span>Inspect Exploded Caliber</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-metrics">
+                            <div>
+                                <div class="hero-metric-val">1973</div>
+                                <div class="hero-metric-label">Geneva Founding</div>
+                            </div>
+                            <div>
+                                <div class="hero-metric-val">312</div>
+                                <div class="hero-metric-label">Hand-Finished Parts</div>
+                            </div>
+                            <div>
+                                <div class="hero-metric-val">18 / Yr</div>
+                                <div class="hero-metric-label">Tourbillon Allocation</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live 3D WebGL Mechanical Tourbillon Stage -->
+                    <div class="hero-stage-column">
+                        <div class="hero-3d-frame">
+                            <span class="stage-reticle stage-reticle--tl"></span>
+                            <span class="stage-reticle stage-reticle--tr"></span>
+                            <span class="stage-reticle stage-reticle--bl"></span>
+                            <span class="stage-reticle stage-reticle--br"></span>
+
+                            <div class="stage-drag-hint">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                                </svg>
+                                <span>Drag to Orbit 360°</span>
+                            </div>
+
+                            <div class="stage-telemetry-badge">
+                                <div class="stage-telemetry-title" id="heroFinishLabel">18K 5N ROSE GOLD</div>
+                                <div class="stage-telemetry-sub">CAL. TS-900 · 28,800 VPH</div>
+                            </div>
+
+                            <div class="hero-3d-canvas-host" id="heroWatchStage" aria-label="Interactive 3D Mechanical Tourbillon Timepiece"></div>
+                        </div>
+
+                        <!-- Interactive 3D Control Dock -->
+                        <div class="hero-3d-dock" role="toolbar" aria-label="3D Timepiece Controls">
+                            <div class="dock-segment" role="group" aria-label="3D View Mode">
+                                <button type="button" class="dock-mode-btn active" data-watch-mode="assembled">Assembled</button>
+                                <button type="button" class="dock-mode-btn" data-watch-mode="exploded">Exploded 3D</button>
+                                <button type="button" class="dock-mode-btn" data-watch-mode="caseback">Caseback</button>
+                            </div>
+                            <span class="dock-divider" aria-hidden="true"></span>
+                            <div class="dock-segment" role="group" aria-label="Precious Metal Finish">
+                                <button type="button" class="metal-swatch-btn active" data-finish="rose-gold" title="18K Rose Gold" aria-label="18K Rose Gold"></button>
+                                <button type="button" class="metal-swatch-btn" data-finish="platinum" title="950 Platinum" aria-label="950 Platinum"></button>
+                                <button type="button" class="metal-swatch-btn" data-finish="obsidian" title="Obsidian DLC" aria-label="Obsidian DLC"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CALIBER ANATOMY — INTERACTIVE 3D EXPLODED ATELIER LAB
+             ================================================================ -->
+        <section class="section-block section-border-top caliber-section" id="caliber">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">Poinçon de Genève · Cal. TS-900</span>
+                    <h2 class="section-title">Architecture in <em>Three Dimensions</em></h2>
+                    <p class="section-subtitle">
+                        Select any mechanical stratum below to orbit and inspect the hand-beveled sapphire crystal, open-heart flying tourbillon, meshing brass gear train, and 22K gold oscillating micro-rotor.
+                    </p>
+                </div>
+
+                <div class="caliber-grid">
+                    <div class="caliber-3d-stage reveal-up">
+                        <div class="caliber-canvas-host" id="caliberWatchStage" aria-label="Exploded 3D Caliber Anatomy Stage"></div>
+                        <div class="caliber-hud-bar">
+                            <span class="caliber-hud-label" id="caliberActiveTitle">03 · 60-SECOND FLYING TOURBILLON</span>
+                            <span class="caliber-hud-stat" id="caliberActiveSpec">0.29G TITANIUM CAGE · 4 HZ</span>
+                        </div>
+                    </div>
+
+                    <div class="caliber-layers-list reveal-up" id="caliberLayersList">
+                        <!-- Dynamically populated from CALIBER_LAYERS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             3D SPATIAL VAULT CAROUSEL — FEATURED COLLECTIONS
+             ================================================================ -->
+        <section class="section-block section-border-top showcase-section" id="collections">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">Haute Horlogerie · Private Archive</span>
+                    <h2 class="section-title">The Sovereign <em>Collections</em></h2>
+                    <p class="section-subtitle">
+                        Navigate our museum-grade 3D vault stage. Hover the centerpiece timepiece for dynamic sapphire reflections, or engage the 2.4× optical horologist loupe to configure your bespoke allocation.
+                    </p>
+
+                    <div class="filter-tabs" role="tablist" aria-label="Collection Category Filters">
+                        <button type="button" class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Creations</button>
+                        <button type="button" class="filter-tab" data-category="grand-complication" role="tab" aria-selected="false">Perpetual Calendars</button>
+                        <button type="button" class="filter-tab" data-category="chronograph" role="tab" aria-selected="false">Grand Chronographs</button>
+                        <button type="button" class="filter-tab" data-category="celestial" role="tab" aria-selected="false">Celestial &amp; Joaillerie</button>
+                    </div>
+                </div>
+
+                <div class="vault-carousel-wrapper" id="vaultCarousel" aria-roledescription="carousel" aria-label="3D Haute Horlogerie Showcase">
+                    <div class="vault-pedestal-floor" aria-hidden="true"></div>
+                    <div class="carousel-stage-viewport">
+                        <div class="carousel-3d-track" id="carouselTrack">
+                            <!-- Dynamically populated from TIMEPIECES -->
+                        </div>
+                    </div>
+
+                    <div class="carousel-hud-controls">
+                        <div class="carousel-arrow-group">
+                            <button type="button" class="carousel-arrow-btn" id="carouselPrevBtn" aria-label="Previous Timepiece">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <polyline points="15 18 9 12 15 6"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="carousel-arrow-btn" id="carouselNextBtn" aria-label="Next Timepiece">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <polyline points="9 18 15 12 9 6"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="carousel-progress-wrap">
+                            <div class="carousel-progress-track">
+                                <div class="carousel-progress-fill" id="carouselProgressFill"></div>
+                            </div>
+                            <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Timepiece pagination"></div>
+                        </div>
+
+                        <div class="carousel-counter">
+                            <strong id="carouselCurrentNum">01</strong> / <span id="carouselTotalNum">12</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             RARE VAULT ALLOCATIONS — CURATED COLLECTOR SPOTLIGHT
+             ================================================================ -->
+        <section class="section-block section-border-top" id="vault">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">Strict Numbered Editions</span>
+                    <h2 class="section-title">Rare Vault <em>Allocations</em></h2>
+                    <p class="section-subtitle">
+                        Four ultra-scarce pieces currently available for immediate private vault reservation or diplomatic white-glove viewing.
+                    </p>
+                </div>
+
+                <div class="vault-archive-grid reveal-up" id="vaultArchiveGrid">
+                    <!-- Dynamically populated from TIMEPIECES (vaultHighlight) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             THE SOVEREIGN CIRCLE — VVIP PRIVILEGES & 3D METALLIC CARD
+             ================================================================ -->
+        <section class="section-block section-border-top vvip-section" id="vvip">
+            <div class="container">
+                <div class="vvip-grid">
+                    <!-- 3D Tilt Holographic Black & Gold VVIP Pass -->
+                    <div class="vvip-card-stage reveal-up">
+                        <div class="sovereign-card-3d" id="sovereignCard3D" aria-label="Interactive 3D Sovereign VVIP Membership Pass">
+                            <div class="sovereign-card-foil"></div>
+
+                            <div class="sovereign-card-top">
+                                <div>
+                                    <div class="sovereign-card-brand">TIMESHIFT</div>
+                                    <div class="sovereign-card-tier">THE SOVEREIGN CIRCLE · VVIP</div>
+                                </div>
+                                <div class="sovereign-chip" aria-hidden="true"></div>
+                            </div>
+
+                            <div class="sovereign-card-mid">
+                                <div class="sovereign-card-number">TS · 1973 · 0042 · GENÈVE</div>
+                            </div>
+
+                            <div class="sovereign-card-bottom">
+                                <div>
+                                    <div class="sovereign-meta-label">Vault Access</div>
+                                    <div class="sovereign-meta-val">Geneva · Monaco · Dubai · Tokyo</div>
+                                </div>
+                                <div style="text-align:right">
+                                    <div class="sovereign-meta-label">Hallmark</div>
+                                    <div class="sovereign-meta-val">Tier I</div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="sovereign-card-caption">Hover card to inspect brushed titanium &amp; 24K foil reflection</span>
+                    </div>
+
+                    <!-- VVIP Privileges Narrative & Pillars -->
+                    <div class="reveal-up">
+                        <div class="section-header section-header--left" style="margin-bottom: 1.4rem;">
+                            <span class="section-kicker">Invitation-Only Patronage</span>
+                            <h2 class="section-title">Beyond Ownership.<br><em>The Sovereign Circle.</em></h2>
+                            <p class="section-subtitle">
+                                Acquisition of any numbered Grand Complication grants permanent admittance to our private global salons, direct dialogue with master watchmakers in Geneva, and first-refusal rights on Piece Unique creations.
+                            </p>
+                        </div>
+
+                        <div class="vvip-pillars">
+                            <article class="vvip-pillar">
+                                <div class="vvip-pillar-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9 12 2"/>
+                                    </svg>
+                                </div>
+                                <h4>Bespoke Commissioning</h4>
+                                <p>Custom grand feu enamel dials, personal heraldic engravings, and individual case metal alloys crafted in our Rue du Rhône atelier.</p>
+                            </article>
+
+                            <article class="vvip-pillar">
+                                <div class="vvip-pillar-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                </div>
+                                <h4>Diplomatic Courier</h4>
+                                <p>Complimentary fully-insured armored white-glove delivery directly to your residence, yacht, or private aviation terminal worldwide.</p>
+                            </article>
+
+                            <article class="vvip-pillar">
+                                <div class="vvip-pillar-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <polyline points="12 7 12 12 15.5 14"/>
+                                    </svg>
+                                </div>
+                                <h4>Lifetime Master Care</h4>
+                                <p>Complimentary quinquennial overhaul, ultrasonic conservation, and perpetual chronometric certification by the watchmaker who assembled your piece.</p>
+                            </article>
+
+                            <article class="vvip-pillar">
+                                <div class="vvip-pillar-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <rect x="3" y="11" width="18" height="11" rx="2"/>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                    </svg>
+                                </div>
+                                <h4>Private Archive Access</h4>
+                                <p>Unpublished collector previews in Monaco, Dubai, and Geneva 90 days before official Maison unveiling.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             DISTINGUISHED COLLECTORS — PROVENANCE TESTIMONIALS
+             ================================================================ -->
+        <section class="section-block section-border-top" id="collectors">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-kicker">Voices of the Vault</span>
+                    <h2 class="section-title">Distinguished <em>Collectors</em></h2>
+                    <p class="section-subtitle">
+                        Reflections from sovereign patrons who safeguard TIMESHIFT masterpieces across generations.
+                    </p>
+                </div>
+
+                <div class="collectors-grid reveal-up">
+                    <article class="collector-card">
+                        <div>
+                            <div class="collector-quote-mark">“</div>
+                            <p class="collector-quote">
+                                Inspecting my Atelier Gravure under the master watchmaker’s loupe in Geneva remains the defining moment of my collection. The hand-beveling rivals 19th-century pocket chronometers.
+                            </p>
+                        </div>
+                        <div class="collector-footer">
+                            <div class="collector-name">Henrik von Bergmann</div>
+                            <div class="collector-provenance">Zurich · Piece No. 03/08 · Patron Since 2016</div>
+                        </div>
+                    </article>
+
+                    <article class="collector-card">
+                        <div>
+                            <div class="collector-quote-mark">“</div>
+                            <p class="collector-quote">
+                                The Celestial Sidereal arrived by private courier in Monaco within 48 hours of final regulation. Watching Sirius cross the meridian on my wrist is pure mechanical theatre.
+                            </p>
+                        </div>
+                        <div class="collector-footer">
+                            <div class="collector-name">Claire Delacroix-Moreau</div>
+                            <div class="collector-provenance">Monaco · Ref. TS-6102P · Sovereign Circle</div>
+                        </div>
+                    </article>
+
+                    <article class="collector-card">
+                        <div>
+                            <div class="collector-quote-mark">“</div>
+                            <p class="collector-quote">
+                                From the bespoke emerald-stitched strap to my family crest engraved on the exhibition caseback, TIMESHIFT treats haute horlogerie as an intimate personal legacy.
+                            </p>
+                        </div>
+                        <div class="collector-footer">
+                            <div class="collector-name">Kenji Takahashi</div>
+                            <div class="collector-provenance">Tokyo · Ref. TS-5270P · Bespoke Commission</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             PRIVATE SALON CONCIERGE & ALLOCATION DOSSIER
+             ================================================================ -->
+        <section class="section-block section-border-top" id="salon">
+            <div class="container">
+                <div class="salon-box reveal-up">
+                    <div>
+                        <div class="section-header section-header--left" style="margin-bottom: 1rem;">
+                            <span class="section-kicker">VVIP Private Concierge</span>
+                            <h2 class="section-title">Request a Private <em>Salon Viewing</em></h2>
+                            <p class="section-subtitle">
+                                Select your preferred Maison sanctuary to arrange a private champagne presentation of our 2026 Grand Complications or receive our encrypted Allocation Dossier.
+                            </p>
+                        </div>
+
+                        <div class="salon-boutiques" id="boutiqueSelector" role="radiogroup" aria-label="Select Private Salon">
+                            <button type="button" class="boutique-pill active" data-boutique="Geneva · Rue du Rhône">Geneva</button>
+                            <button type="button" class="boutique-pill" data-boutique="Monaco · Place du Casino">Monaco</button>
+                            <button type="button" class="boutique-pill" data-boutique="Dubai · DIFC Gate Village">Dubai</button>
+                            <button type="button" class="boutique-pill" data-boutique="Tokyo · Ginza Six">Tokyo</button>
+                            <button type="button" class="boutique-pill" data-boutique="New York · Fifth Avenue">New York</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <form class="salon-form" id="salonForm">
+                            <div class="salon-form-row">
+                                <input type="text" class="luxury-input" id="salonName" placeholder="Full Name / Honorific" required>
+                                <input type="email" class="luxury-input" id="salonEmail" placeholder="Private Email Address" required>
+                            </div>
+                            <div class="salon-form-row">
+                                <input type="text" class="luxury-input" id="salonBoutiqueInput" value="Geneva · Rue du Rhône" readonly aria-label="Selected Salon">
+                                <select class="luxury-input" id="salonInterest" aria-label="Area of Interest">
+                                    <option value="Private Salon Viewing">Private Salon Viewing</option>
+                                    <option value="Grand Complication Allocation">Grand Complication Allocation</option>
+                                    <option value="Bespoke Atelier Commission">Bespoke Atelier Commission</option>
+                                    <option value="Sovereign Circle Invitation">Sovereign Circle Invitation</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-gold" style="width: 100%; margin-top: 0.35rem;">
+                                <span>Request VVIP Concierge Dossier</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </form>
+
+                        <div class="salon-confirmation" id="salonConfirmation">
+                            <h4>Private Dossier Confirmed</h4>
+                            <p id="salonConfirmationText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Maison Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#home" class="brand-lockup">
+                        <span class="brand-crest">TS</span>
+                        <span class="brand-text-group">
+                            <span class="brand-wordmark">TIMESHIFT</span>
+                            <span class="brand-origin">GENÈVE · EST. 1973</span>
+                        </span>
+                    </a>
+                    <p class="footer-desc">
+                        Independent Swiss Maison dedicated to astronomical complications, hand-engraved cases, and living mechanical art. Rue du Rhône 42, 1204 Genève.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Maison</h5>
+                    <ul>
+                        <li><a href="#caliber">Caliber TS-900 3D</a></li>
+                        <li><a href="#collections">Sovereign Collections</a></li>
+                        <li><a href="#vault">Rare Vault Archive</a></li>
+                        <li><a href="#vvip">The Sovereign Circle</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Private Salons</h5>
+                    <ul>
+                        <li><a href="#salon">Geneva · Rue du Rhône</a></li>
+                        <li><a href="#salon">Monaco · Place du Casino</a></li>
+                        <li><a href="#salon">Dubai · DIFC</a></li>
+                        <li><a href="#salon">Tokyo · Ginza</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Patron Services</h5>
+                    <ul>
+                        <li><a href="#salon">Private Viewing</a></li>
+                        <li><a href="#vvip">Diplomatic Delivery</a></li>
+                        <li><a href="#vvip">Atelier Restoration</a></li>
+                        <li><a href="#salon">Certificate of Origin</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 TIMESHIFT GENÈVE SA · ALL RIGHTS RESERVED</span>
+                <span>46°12'16"N · 6°08'46"E · POINÇON DE GENÈVE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         PRIVATE LOUPE INSPECTOR MODAL (2.4x MAGNIFIER + BESPOKE CONFIG)
+         ================================================================ -->
+    <div class="modal-backdrop" id="loupeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="loupeTitle">
+        <div class="loupe-modal">
+            <button type="button" class="modal-close-btn" id="closeLoupeModalBtn" aria-label="Close Inspector">&times;</button>
+
+            <div class="loupe-modal-grid">
+                <div class="loupe-visual-col">
+                    <div class="loupe-stage" id="loupeStage">
+                        <img id="loupeImage" src="" alt="">
+                        <div class="optical-loupe-lens" id="opticalLoupeLens" aria-hidden="true"></div>
+                    </div>
+                    <div class="loupe-instruction">Hover Timepiece to Engage 2.4× Horologist Loupe</div>
+                    <div class="engraving-preview-badge" id="engravingPreview">Caseback: TIMESHIFT · GENÈVE</div>
+                </div>
+
+                <div class="loupe-info-col">
+                    <div class="loupe-kicker-row">
+                        <span id="loupeReference">REF. TS-6102P</span>
+                        <span>·</span>
+                        <span id="loupeCaliber">CAL. 240 LU CL C</span>
+                    </div>
+
+                    <h2 class="loupe-title" id="loupeTitle">Celestial Sidereal</h2>
+
+                    <div class="loupe-price-row">
+                        <span class="loupe-price" id="loupePrice">$168,000</span>
+                        <span class="loupe-avail" id="loupeAvail">2 Allocations Remaining</span>
+                    </div>
+
+                    <p class="loupe-desc" id="loupeDesc"></p>
+
+                    <div class="loupe-specs-grid" id="loupeSpecsGrid">
+                        <!-- Dynamically populated -->
+                    </div>
+
+                    <div>
+                        <span class="config-group-label">Case Diameter</span>
+                        <div class="option-pills-row" id="loupeSizesRow"></div>
+                    </div>
+
+                    <div>
+                        <span class="config-group-label">Hand-Stitched Strap</span>
+                        <div class="option-pills-row" id="loupeStrapsRow"></div>
+                    </div>
+
+                    <div>
+                        <label for="loupeEngravingInput" class="config-group-label">Complimentary Caseback Engraving (Optional)</label>
+                        <input type="text" id="loupeEngravingInput" class="luxury-input" maxlength="24" placeholder="e.g. H.V.B · GENÈVE MMXXVI">
+                    </div>
+
+                    <div class="loupe-cta-row">
+                        <button type="button" class="btn-gold" id="loupeReserveBtn">
+                            <span>Reserve to Private Vault</span>
+                        </button>
+                        <button type="button" class="btn-outline-gold" id="loupeBookSalonBtn">
+                            <span>Private Viewing</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         SLIDE-OVER PRIVATE VAULT BAG DRAWER
+         ================================================================ -->
+    <div class="vault-drawer-backdrop" id="vaultDrawerBackdrop"></div>
+    <aside class="vault-drawer" id="vaultDrawer" aria-label="Private Vault Allocation Bag">
+        <div class="vault-drawer-header">
+            <div>
+                <div class="vault-drawer-sub">Encrypted Allocation</div>
+                <h3 class="vault-drawer-title">Private Vault</h3>
+            </div>
+            <button type="button" class="modal-close-btn" id="closeVaultDrawerBtn" style="position:static;" aria-label="Close Vault Bag">&times;</button>
+        </div>
+
+        <div class="vault-drawer-items" id="vaultDrawerItems">
+            <!-- Dynamically populated -->
+        </div>
+
+        <div class="vault-drawer-footer">
+            <div class="vault-courier-note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>COMPLIMENTARY INSURED DIPLOMATIC COURIER INCLUDED</span>
+            </div>
+            <div class="vault-total-row">
+                <span class="vault-total-label">Estimated Allocation</span>
+                <span class="vault-total-val" id="vaultTotalVal">$0</span>
+            </div>
+            <button type="button" class="btn-gold" id="confirmAllocationBtn" style="width: 100%;">
+                <span>Confirm Private Allocation</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- VVIP Toast Stack -->
+    <div class="vvip-toast-stack" id="toastStack" aria-live="polite"></div>
+
     <script>
-        // Simple redirect to watch.html (which now has the loading screen built-in)
-        window.location.href = 'watch.html';
+        // Failsafe: if opened directly via file:// where ES modules are blocked by CORS,
+        // automatically clear the vault preloader so the styled page remains visible.
+        setTimeout(function () {
+            if (!window.__TIMESHIFT_BOOTED__) {
+                var p = document.getElementById('vaultPreloader');
+                if (p) {
+                    p.classList.add('is-opening', 'is-done');
+                }
+                document.body.classList.remove('locked');
+                document.querySelectorAll('.reveal-up').forEach(function (el) {
+                    el.classList.add('in-view');
+                });
+            }
+        }, 1200);
     </script>
+    <script type="module" src="./src/main.js"></script>
 </body>
 </html>

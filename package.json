@@ -1,6 +1,7 @@
 {
   "name": "timeshift",
   "version": "1.0.0",
+  "type": "module",
   "description": "TimeShift - Premium Watch E-Commerce Website",
   "scripts": {
     "dev": "vite",
@@ -8,6 +9,10 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "vite": "^5.2.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }
