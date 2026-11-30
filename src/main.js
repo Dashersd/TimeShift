@@ -348,10 +348,10 @@ function initVaultCarousel() {
 
     function getMetrics() {
         const w = window.innerWidth;
-        if (w <= 520) return { spread: 155, zDist: 65, rot: 20 };
-        if (w <= 820) return { spread: 230, zDist: 95, rot: 26 };
-        if (w <= 1180) return { spread: 300, zDist: 120, rot: 30 };
-        return { spread: 360, zDist: 145, rot: 34 };
+        if (w <= 520) return { spread: 155, zDist: 45, rot: 20 };
+        if (w <= 820) return { spread: 230, zDist: 75, rot: 26 };
+        if (w <= 1180) return { spread: 305, zDist: 95, rot: 30 };
+        return { spread: 365, zDist: 115, rot: 34 };
     }
 
     function renderSlidesDOM() {
@@ -504,7 +504,7 @@ function initVaultCarousel() {
             }
 
             if (abs === 0) {
-                slide.style.transform = `translateX(0px) translateZ(${zDist}px) rotateY(0deg) scale(1.03)`;
+                slide.style.transform = `translateX(0px) translateZ(${zDist}px) rotateY(0deg) scale(1.02)`;
                 slide.style.zIndex = '20';
                 slide.style.opacity = '1';
                 slide.style.pointerEvents = 'auto';
