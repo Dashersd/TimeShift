@@ -127,30 +127,8 @@ function initPreloader() {
 }
 
 /* ==========================================================================
-   LIVE GENEVA HOROLOGICAL CLOCK & AMBIENT CURSOR AURA
+   AMBIENT CURSOR AURA
    ========================================================================== */
-function initGenevaClock() {
-    const el = document.getElementById('genevaLiveTime');
-    if (!el) return;
-
-    const update = () => {
-        try {
-            const formatted = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Europe/Zurich',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            }).format(new Date());
-            el.textContent = `${formatted} CET`;
-        } catch {
-            el.textContent = new Date().toTimeString().slice(0, 8);
-        }
-    };
-    update();
-    setInterval(update, 1000);
-}
-
 function initCursorAura() {
     const aura = document.getElementById('cursorAura');
     if (!aura || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -333,10 +311,6 @@ function initVaultCarousel() {
     const wrapper = document.getElementById('vaultCarousel');
     const prevBtn = document.getElementById('carouselPrevBtn');
     const nextBtn = document.getElementById('carouselNextBtn');
-    const dotsContainer = document.getElementById('carouselDots');
-    const currentNumEl = document.getElementById('carouselCurrentNum');
-    const totalNumEl = document.getElementById('carouselTotalNum');
-    const progressFill = document.getElementById('carouselProgressFill');
     const filterTabs = document.querySelectorAll('.filter-tab');
 
     if (!track || !wrapper) return;
@@ -402,27 +376,6 @@ function initVaultCarousel() {
         `
             )
             .join('');
-
-        // Pagination dots
-        if (dotsContainer) {
-            dotsContainer.innerHTML = pieces
-                .map(
-                    (_, i) =>
-                        `<button type="button" class="carousel-dot ${i === 0 ? 'active' : ''}" data-dot-idx="${i}" aria-label="Show timepiece ${i + 1}"></button>`
-                )
-                .join('');
-
-            dotsContainer.querySelectorAll('.carousel-dot').forEach((dot) => {
-                dot.addEventListener('click', () => {
-                    goTo(Number(dot.dataset.dotIdx));
-                    resetAutoPlay();
-                });
-            });
-        }
-
-        if (totalNumEl) {
-            totalNumEl.textContent = String(pieces.length).padStart(2, '0');
-        }
 
         bindSlideInteractions();
         positionSlides();
@@ -536,18 +489,6 @@ function initVaultCarousel() {
                 slide.classList.remove('is-active');
             }
         });
-
-        if (currentNumEl) {
-            currentNumEl.textContent = String(state.carouselIndex + 1).padStart(2, '0');
-        }
-        if (progressFill) {
-            progressFill.style.width = `${((state.carouselIndex + 1) / total) * 100}%`;
-        }
-        if (dotsContainer) {
-            dotsContainer.querySelectorAll('.carousel-dot').forEach((d, idx) => {
-                d.classList.toggle('active', idx === state.carouselIndex);
-            });
-        }
     }
 
     function goTo(idx) {
@@ -1112,7 +1053,6 @@ function initSalonConcierge() {
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
     initPreloader();
-    initGenevaClock();
     initCursorAura();
     initNavigation();
     initThreeStages();

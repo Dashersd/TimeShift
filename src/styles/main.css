@@ -615,43 +615,6 @@ button {
     z-index: 3;
 }
 
-.hero-telemetry-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.45rem 1.05rem;
-    border-radius: 999px;
-    border: 1px solid var(--gold-hairline);
-    background: rgba(201, 164, 92, 0.06);
-    font-family: var(--font-mono);
-    font-size: 0.67rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold-bright);
-    margin-bottom: 1.75rem;
-}
-
-.telemetry-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gold-bright);
-    box-shadow: 0 0 10px var(--gold-bright);
-    animation: pulseGlow 2.4s ease-in-out infinite;
-}
-
-@keyframes pulseGlow {
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 0.45;
-        transform: scale(0.75);
-    }
-}
-
 .hero-headline {
     font-family: var(--font-display);
     font-size: clamp(3.15rem, 6.1vw, 5.45rem);
@@ -1507,7 +1470,7 @@ button {
     margin: 2rem auto 0;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 1.25rem;
 }
 
@@ -1534,62 +1497,6 @@ button {
     background: var(--gold);
     color: #060608;
     transform: scale(1.06);
-}
-
-.carousel-progress-wrap {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-}
-
-.carousel-progress-track {
-    width: 100%;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 2px;
-    overflow: hidden;
-}
-
-.carousel-progress-fill {
-    height: 100%;
-    width: 10%;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
-    transition: width 0.55s var(--ease-luxury);
-}
-
-.carousel-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-}
-
-.carousel-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.22);
-    transition: width 0.35s var(--ease-luxury), background 0.3s ease;
-}
-
-.carousel-dot.active {
-    width: 24px;
-    background: var(--gold-bright);
-}
-
-.carousel-counter {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.18em;
-    color: var(--ivory-soft);
-    min-width: 66px;
-    text-align: right;
-}
-
-.carousel-counter strong {
-    color: var(--gold-bright);
-    font-weight: 600;
 }
 
 /* ==========================================================================
